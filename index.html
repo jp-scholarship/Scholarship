@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ============================================================
+     WhatsApp / Facebook preview
+     खाली दोन ठिकाणी USERNAME आणि REPO बदला:
+        https://USERNAME.github.io/REPO/quiz-preview.png
+     उदा. https://sunilpatil.github.io/scholarship/quiz-preview.png
+     ============================================================ -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="अक्षरे व वर्ण मोजणी — ३० प्रश्न सराव">
+<meta property="og:description" content="शिष्यवृत्ती परीक्षा · इयत्ता ८ वी. अक्षरे व वर्ण मोजणीचे ३० प्रश्न, प्रत्येक उत्तराची फोड व तात्काळ गुणांकन.">
+<meta property="og:image" content="https://USERNAME.github.io/REPO/quiz-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#23348C">
+<title>अक्षरे व वर्ण मोजणी | ३० प्रश्न सराव</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Marathi&family=Mukta:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBFAF6; --paper-2:#F2F0E8; --ink:#12181F; --ink-soft:#4B5560;
+  --rule:#CFCBBE; --pen:#23348C; --pen-wash:#EAECF7;
+  --correct:#0F6B45; --correct-wash:#E4F0EA;
+  --wrong:#A32A22; --wrong-wash:#F7E8E6; --mark:#F0C64B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper-2); color:var(--ink);
+  font-family:'Mukta','Noto Sans Devanagari',system-ui,sans-serif;
+  font-size:17px; line-height:1.62; padding-bottom:96px;}
+
+.sheet-top{position:sticky; top:0; z-index:40; background:var(--paper); border-bottom:1.5px solid var(--ink)}
+.alpha{display:flex; font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.14em;
+  border-bottom:1px solid var(--rule); overflow-x:auto; scrollbar-width:none}
+.alpha::-webkit-scrollbar{display:none}
+.alpha b{flex:1 0 auto; text-align:center; padding:6px 10px; border-right:1px solid var(--rule); font-weight:500; white-space:nowrap}
+.alpha b:last-child{border-right:0}
+.meter{display:flex; align-items:center; gap:12px; padding:8px 14px}
+.meter .lbl{font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft)}
+.bar{flex:1; height:5px; background:var(--paper-2); border:1px solid var(--rule); border-radius:99px; overflow:hidden}
+.bar i{display:block; height:100%; width:0; background:var(--pen); transition:width .25s ease}
+.count{font-family:'IBM Plex Mono',monospace; font-size:13px; font-weight:600}
+
+.wrap{max-width:760px; margin:0 auto; padding:0 12px}
+.page{position:relative; background:var(--paper); border:1px solid var(--rule); border-top:none; padding:22px 18px 26px}
+.page::after{content:""; position:absolute; top:0; right:0; width:11px; height:100%;
+  background-image:radial-gradient(var(--ink) 1.1px, transparent 1.2px); background-size:5px 5px;
+  opacity:.55; pointer-events:none}
+
+.masthead{padding:26px 0 16px}
+.eyebrow{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--pen); margin-bottom:8px}
+h1{font-family:'Tiro Devanagari Marathi',serif; font-weight:400; font-size:clamp(27px,7.5vw,42px); line-height:1.25}
+.sub{color:var(--ink-soft); font-size:15px; margin-top:8px; max-width:46ch}
+.facts{display:flex; flex-wrap:wrap; margin-top:18px; border:1px solid var(--rule); border-right:none}
+.facts div{flex:1 1 33%; padding:9px 12px; border-right:1px solid var(--rule)}
+.facts span{display:block; font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft)}
+.facts b{font-size:19px; font-weight:600}
+
+.rule-card{border:1px solid var(--ink); padding:14px 15px; margin-top:20px; background:var(--paper-2)}
+.rule-card h4{font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:8px; font-weight:600}
+.rule-card p{font-size:16px; margin-bottom:6px}
+.rule-card p:last-child{margin-bottom:0}
+.rule-card b{background:linear-gradient(transparent 62%, var(--mark) 62%)}
+
+/* नावाचा रकाना — प्रश्नपत्रिकेवरील 'नाव' चौकटीसारखा */
+.namebox{margin-top:20px; border:1.5px solid var(--ink); background:var(--paper)}
+.namebox label{display:block; padding:8px 12px 0; font-family:'IBM Plex Mono',monospace;
+  font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); font-weight:600}
+.namebox input{display:block; width:100%; border:0; background:transparent; color:var(--ink);
+  font-family:'Tiro Devanagari Marathi',serif; font-size:23px; line-height:1.5;
+  padding:4px 12px 12px; letter-spacing:.01em}
+.namebox input::placeholder{color:#B7B3A6; font-size:19px}
+.namebox input:focus{outline:none}
+.namebox:focus-within{box-shadow:inset 0 0 0 2px var(--pen)}
+.warn{color:var(--wrong); font-size:14px; margin-top:8px; display:none}
+.warn.show{display:block}
+
+.whoami{display:flex; justify-content:space-between; align-items:baseline; gap:10px;
+  border-bottom:1px solid var(--rule); padding-bottom:8px; margin-bottom:16px;
+  font-size:13.5px; color:var(--ink-soft)}
+.whoami b{font-family:'Tiro Devanagari Marathi',serif; font-size:17px; color:var(--ink); font-weight:400}
+.score .who{font-family:'Tiro Devanagari Marathi',serif; font-size:24px; margin-bottom:2px}
+
+.qhead{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:4px}
+.qno{font-family:'IBM Plex Mono',monospace; font-size:20px; font-weight:600; min-width:2.4ch}
+.tag{font-size:11px; letter-spacing:.06em; color:var(--pen); border:1px solid var(--pen); border-radius:99px; padding:1px 9px; white-space:nowrap}
+.qtext{font-size:18.5px; line-height:1.7; margin:6px 0 4px}
+.qtext em{font-style:normal; background:linear-gradient(transparent 62%, var(--mark) 62%)}
+.word{font-family:'Tiro Devanagari Marathi',serif; font-size:30px; line-height:1.5; letter-spacing:.01em;
+  border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); padding:12px 0; margin:14px 0; text-align:center}
+.quote{font-family:'Tiro Devanagari Marathi',serif; font-size:18px; line-height:1.85;
+  border-left:2.5px solid var(--pen); padding:2px 0 2px 14px; margin:12px 0}
+
+.opts{list-style:none; margin:16px 0 0}
+.opt{display:flex; align-items:flex-start; gap:12px; padding:11px 12px; margin-bottom:8px;
+  border:1px solid var(--rule); background:var(--paper); cursor:pointer;
+  transition:border-color .14s, background .14s; -webkit-tap-highlight-color:transparent}
+.opt:hover{border-color:var(--pen)}
+.opt:focus-visible{outline:2.5px solid var(--pen); outline-offset:2px}
+.bub{flex:0 0 auto; width:26px; height:26px; border-radius:50%; border:1.6px solid var(--ink);
+  display:grid; place-items:center; font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:600;
+  transition:background .14s, color .14s, border-color .14s}
+.opt .txt{padding-top:1px}
+.opt[aria-checked="true"]{border-color:var(--pen); background:var(--pen-wash)}
+.opt[aria-checked="true"] .bub{background:var(--pen); border-color:var(--pen); color:#fff}
+
+.exp{margin-top:14px; padding:13px 14px; border:1px dashed var(--rule); background:var(--paper-2); font-size:16px}
+.exp h4{font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:5px; font-weight:600}
+.exp .fod{font-family:'Tiro Devanagari Marathi',serif; font-size:19px; letter-spacing:.04em; display:block; margin:4px 0 6px}
+.miss{color:var(--wrong); font-weight:600}
+
+details.rough{margin-top:20px; border:1px solid var(--rule)}
+details.rough summary{list-style:none; cursor:pointer; padding:9px 12px; font-size:13px; letter-spacing:.04em;
+  background:var(--paper-2); display:flex; justify-content:space-between; align-items:center}
+details.rough summary::-webkit-details-marker{display:none}
+details.rough summary::after{content:"+"; font-family:'IBM Plex Mono',monospace; font-weight:600}
+details.rough[open] summary::after{content:"–"}
+details.rough textarea{display:block; width:100%; min-height:140px; border:0; border-top:1px dashed var(--rule);
+  padding:12px; font-family:'IBM Plex Mono',monospace; font-size:15px; line-height:2; color:var(--ink);
+  background:repeating-linear-gradient(var(--paper),var(--paper) 31px,var(--rule) 31px,var(--rule) 32px); resize:vertical}
+details.rough textarea:focus{outline:none; box-shadow:inset 0 0 0 2px var(--pen)}
+
+.dock{position:fixed; left:0; right:0; bottom:0; z-index:50; background:var(--paper);
+  border-top:1.5px solid var(--ink); padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.dock .row{max-width:760px; margin:0 auto; display:flex; gap:8px; align-items:center}
+button{font-family:'Mukta',sans-serif; font-size:16px; font-weight:600; border:1.5px solid var(--ink);
+  background:var(--paper); color:var(--ink); padding:11px 18px; cursor:pointer; border-radius:3px;
+  transition:background .14s, color .14s}
+button:focus-visible{outline:2.5px solid var(--pen); outline-offset:2px}
+button:hover:not(:disabled){background:var(--ink); color:var(--paper)}
+button.primary{background:var(--pen); border-color:var(--pen); color:#fff}
+button.primary:hover:not(:disabled){background:#182769}
+button:disabled{opacity:.35; cursor:not-allowed}
+button.ghost{border-color:var(--rule); font-weight:400; font-size:15px}
+.spacer{flex:1}
+
+.gridwrap{padding:16px 0 4px}
+.gridwrap h3{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:10px; font-weight:600}
+.grid{display:grid; grid-template-columns:repeat(10,1fr); gap:5px}
+.grid button{padding:0; aspect-ratio:1; font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:500;
+  border:1px solid var(--rule); border-radius:2px}
+.grid button:hover{background:var(--ink); color:var(--paper)}
+.grid button.done{background:var(--pen-wash); border-color:var(--pen); color:var(--pen); font-weight:600}
+.grid button.now{background:var(--ink); border-color:var(--ink); color:var(--paper)}
+.grid button.ok{background:var(--correct-wash); border-color:var(--correct); color:var(--correct)}
+.grid button.no{background:var(--wrong-wash); border-color:var(--wrong); color:var(--wrong)}
+
+.score{text-align:center; padding:30px 0 10px}
+.score .big{font-family:'IBM Plex Mono',monospace; font-size:clamp(56px,17vw,88px); font-weight:600; line-height:1; letter-spacing:-.04em}
+.score .of{font-family:'IBM Plex Mono',monospace; font-size:17px; color:var(--ink-soft)}
+.score .verdict{font-family:'Tiro Devanagari Marathi',serif; font-size:21px; margin-top:14px}
+table{width:100%; border-collapse:collapse; margin-top:22px; font-size:15.5px}
+th,td{text-align:left; padding:9px 10px; border-bottom:1px solid var(--rule)}
+th{font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft); font-weight:600}
+td.n{font-family:'IBM Plex Mono',monospace; text-align:right; white-space:nowrap}
+tr.weak td{background:var(--wrong-wash)}
+.review{margin-top:30px}
+.review h3{font-family:'Tiro Devanagari Marathi',serif; font-size:22px; margin-bottom:4px}
+.rv{border-top:1px solid var(--rule); padding:16px 0}
+.ansline{font-size:15.5px; margin-top:8px}
+.pill{font-family:'IBM Plex Mono',monospace; font-size:11px; padding:2px 8px; border-radius:99px; letter-spacing:.06em}
+.pill.ok{background:var(--correct-wash); color:var(--correct); border:1px solid var(--correct)}
+.pill.no{background:var(--wrong-wash); color:var(--wrong); border:1px solid var(--wrong)}
+.pill.skip{background:var(--paper-2); color:var(--ink-soft); border:1px solid var(--rule)}
+.note{font-size:14px; color:var(--ink-soft); margin-top:8px}
+
+@media (max-width:520px){
+  body{font-size:16px}
+  .grid{grid-template-columns:repeat(6,1fr)}
+  .facts div{flex:1 1 50%}
+  .page{padding:18px 14px 22px}
+  .word{font-size:26px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="sheet-top">
+  <div class="alpha" aria-label="इंग्रजी अक्षरमाला">
+    <b>A B C D E</b><b>F G H I J</b><b>K L M N O</b><b>P Q R S T</b><b>U V W X Y</b>
+  </div>
+  <div class="meter">
+    <span class="lbl">प्रगती</span>
+    <div class="bar"><i id="bar"></i></div>
+    <span class="count" id="cnt">0/30</span>
+  </div>
+</div>
+
+<div class="wrap"><div class="page" id="page"></div></div>
+<div class="dock"><div class="row" id="dock"></div></div>
+
+<script>
+const Q = [
+/* ================= अक्षरे मोजणे ================= */
+{t:"अक्षरे", w:"कमळ", q:"या शब्दात एकूण अक्षरे किती?", o:["2","3","4","6"], a:1,
+ e:"<span class='fod'>क · म · ळ</span>प्रत्येक उच्चाराचा एक झटका म्हणजे एक अक्षर = <b>3</b>."},
+
+{t:"अक्षरे", w:"विद्यार्थी", q:"या शब्दात एकूण अक्षरे किती?", o:["3","4","5","6"], a:0,
+ e:"<span class='fod'>वि · द्या · र्थी</span>जोडाक्षर <b>एकच</b> अक्षर मोजायचे = <b>3</b>. (5 हे नेहमीचे चुकीचे उत्तर)"},
+
+{t:"अक्षरे", w:"महाराष्ट्र", q:"या शब्दात एकूण अक्षरे किती?", o:["3","5","4","6"], a:2,
+ e:"<span class='fod'>म · हा · रा · ष्ट्र</span>'ष्ट्र' मध्ये तीन व्यंजने असली तरी ते एकच अक्षर = <b>4</b>."},
+
+{t:"अक्षरे", w:"स्वातंत्र्य", q:"या शब्दात एकूण अक्षरे किती?", o:["4","3","5","2"], a:1,
+ e:"<span class='fod'>स्वा · तं · त्र्य</span>अनुस्वार असलेले 'तं' हेही एकच अक्षर = <b>3</b>."},
+
+{t:"अक्षरे", w:"शिष्यवृत्ती", q:"या शब्दात एकूण अक्षरे किती?", o:["4","5","6","3"], a:0,
+ e:"<span class='fod'>शि · ष्य · वृ · त्ती</span>वेलांटी व उकार स्वतंत्र मोजायचे नाहीत = <b>4</b>."},
+
+{t:"अक्षरे", w:"संस्कृती", q:"या शब्दात एकूण अक्षरे किती?", o:["4","3","5","2"], a:1,
+ e:"<span class='fod'>सं · स्कृ · ती</span>= <b>3</b> अक्षरे."},
+
+{t:"अक्षरे", w:"ज्ञानेश्वरी", q:"या शब्दात एकूण अक्षरे किती?", o:["3","5","4","6"], a:2,
+ e:"<span class='fod'>ज्ञा · ने · श्व · री</span>= <b>4</b> अक्षरे."},
+
+{t:"अक्षरे", w:"चष्मा", q:"या शब्दात एकूण अक्षरे किती?", o:["2","3","4","5"], a:0,
+ e:"<span class='fod'>च · ष्मा</span>'ष्मा' हे जोडाक्षर एकच अक्षर = <b>2</b>."},
+
+{t:"अक्षरे", w:"दारिद्र्य", q:"या शब्दात एकूण अक्षरे किती?", o:["4","2","3","5"], a:2,
+ e:"<span class='fod'>दा · रि · द्र्य</span>'द्र्य' मध्ये द् + र् + य् अशी तीन व्यंजने, पण अक्षर एकच = <b>3</b>."},
+
+{t:"अक्षरे", w:"वंशपरंपरागत", q:"या शब्दात एकूण अक्षरे किती?", o:["7","9","8","10"], a:2,
+ e:"<span class='fod'>वं · श · प · रं · प · रा · ग · त</span>= <b>8</b> अक्षरे."},
+
+{t:"अक्षरे", w:"अमृतमहोत्सवी", q:"या शब्दात एकूण अक्षरे किती?", o:["6","7","8","9"], a:1,
+ e:"<span class='fod'>अ · मृ · त · म · हो · त्स · वी</span>= <b>7</b> अक्षरे."},
+
+{t:"अक्षरे", q:"पुढीलपैकी कोणत्या शब्दात <em>तीन</em> अक्षरे आहेत?",
+ o:["पर्यावरण","जलसंधारण","अभ्यास","क्रांतिकारक"], a:2,
+ e:"अ · भ्या · स = <b>3</b>. पर्यावरण 5 · जलसंधारण 6 · क्रांतिकारक 5."},
+
+{t:"अक्षरे", q:"पुढीलपैकी कोणत्या शब्दात <em>सर्वाधिक</em> अक्षरे आहेत?",
+ o:["जलसंधारण","कायापालट","ज्ञानेश्वरी","नेतृत्व"], a:0,
+ e:"जलसंधारण = ज·ल·सं·धा·र·ण = <b>6</b>. कायापालट 5 · ज्ञानेश्वरी 4 · नेतृत्व 3."},
+
+{t:"अक्षरे", v:"संत ज्ञानेश्वरांची ज्ञानेश्वरी अमर आहे.", q:"या वाक्यात एकूण अक्षरे किती?",
+ o:["15","17","16","18"], a:2,
+ e:"संत(2) + ज्ञानेश्वरांची(5) + ज्ञानेश्वरी(4) + अमर(3) + आहे(2) = <b>16</b>."},
+
+{t:"अक्षरे", v:"मिनाक्षीने पिवळ्या पिशवीतील हिरवी वही बाहेर काढली.", q:"या वाक्यात <em>तीन</em> अक्षरी शब्द किती आहेत?",
+ o:["3","5","4","6"], a:2,
+ e:"पिवळ्या(3), हिरवी(3), बाहेर(3), काढली(3) = <b>4</b>. मिनाक्षीने 4 · पिशवीतील 5 · वही 2."},
+
+{t:"अक्षरे", v:"स्वच्छ भारत अभियान यशस्वी झाले.", q:"या वाक्यात <em>दोन</em> अक्षरी शब्द किती आहेत?",
+ o:["1","3","2","4"], a:2,
+ e:"स्वच्छ (स्व·च्छ) आणि झाले = <b>2</b>. भारत 3 · अभियान 4 · यशस्वी 3."},
+
+/* ================= वर्ण मोजणे ================= */
+{t:"वर्ण", w:"सभा", q:"या शब्दात एकूण वर्ण किती?", o:["2","3","4","5"], a:2,
+ e:"<span class='fod'>स् + अ + भ् + आ</span>= <b>4</b> वर्ण. (अक्षरे मात्र 2)"},
+
+{t:"वर्ण", w:"ज्ञान", q:"या शब्दात एकूण वर्ण किती?", o:["4","5","6","3"], a:1,
+ e:"<span class='fod'>द् + न् + आ + न् + अ</span>'ज्ञ' ची फोड <b>द् + न्</b> आहे — 'ज्' नाही! = <b>5</b> वर्ण."},
+
+{t:"वर्ण", w:"कृषी", q:"या शब्दात एकूण वर्ण किती?", o:["3","5","4","6"], a:2,
+ e:"<span class='fod'>क् + ऋ + ष् + ई</span><b>ऋ हा स्वर</b> आहे, त्यामुळे 'कृ' मध्ये व्यंजन एकच = <b>4</b> वर्ण."},
+
+{t:"वर्ण", w:"वृक्ष", q:"या शब्दात एकूण वर्ण किती?", o:["4","6","5","3"], a:2,
+ e:"<span class='fod'>व् + ऋ + क् + ष् + अ</span>वृ (2) + क्ष (3) = <b>5</b> वर्ण."},
+
+{t:"वर्ण", w:"अंगण", q:"या शब्दात एकूण वर्ण किती?", o:["5","6","4","7"], a:1,
+ e:"<span class='fod'>अ + ं + ग् + अ + ण् + अ</span>अनुस्वार हा <b>स्वतंत्र वर्ण</b> मोजायचा = <b>6</b>."},
+
+{t:"वर्ण", w:"स्वातंत्र्य", q:"या शब्दात एकूण वर्ण किती?", o:["9","10","11","12"], a:1,
+ e:"स्वा (2 व्यंजने + 1 स्वर = 3) + तं (1 + 1 + अनुस्वार = 3) + त्र्य (3 + 1 = 4) = <b>10</b>."},
+
+{t:"वर्ण", w:"महाराष्ट्र", q:"या शब्दात एकूण वर्ण किती?", o:["8","10","9","11"], a:1,
+ e:"म(2) + हा(2) + रा(2) + ष्ट्र(4) = <b>10</b> वर्ण."},
+
+{t:"वर्ण", w:"संस्कृती", q:"या शब्दात एकूण वर्ण किती?", o:["7","9","8","10"], a:2,
+ e:"सं(3) + स्कृ(3) + ती(2) = <b>8</b>. 'स्कृ' = स् + क् + ऋ → दोन व्यंजने + एक स्वर."},
+
+{t:"वर्ण", w:"चष्मा", q:"या शब्दात एकूण वर्ण किती?", o:["4","5","6","3"], a:1,
+ e:"<span class='fod'>च् + अ + ष् + म् + आ</span>= <b>5</b> वर्ण. (अक्षरे मात्र 2)"},
+
+{t:"वर्ण", w:"सांगितली", q:"या शब्दात एकूण वर्ण किती?", o:["8","9","10","7"], a:1,
+ e:"सां(3) + गि(2) + त(2) + ली(2) = <b>9</b>. 'सां' मध्ये अनुस्वारामुळे 3 वर्ण होतात."},
+
+{t:"वर्ण", w:"प्रत्येक", q:"या शब्दात एकूण वर्ण किती?", o:["7","6","8","9"], a:2,
+ e:"प्र(3) + त्ये(3) + क(2) = <b>8</b> वर्ण."},
+
+{t:"वर्ण", w:"गुरु", q:"या शब्दात एकूण वर्ण किती?", o:["3","4","5","2"], a:1,
+ e:"<span class='fod'>ग् + उ + र् + उ</span>= <b>4</b> वर्ण."},
+
+{t:"वर्ण", q:"पुढीलपैकी कोणत्या शब्दात <em>पाच</em> वर्ण आहेत?",
+ o:["सभा","गुरु","मित्र","कमळ"], a:2,
+ e:"मित्र = म् + इ + त् + र् + अ = <b>5</b>. सभा 4 · गुरु 4 · कमळ 6."},
+
+/* ================= दोन्हींची तुलना ================= */
+{t:"तुलना", w:"विद्यार्थी", q:"या शब्दातील अक्षरे व वर्ण यांतील फरक किती?",
+ o:["4","5","6","3"], a:1,
+ e:"अक्षरे = 3 (वि·द्या·र्थी). वर्ण = व्+इ+द्+य्+आ+र्+थ्+ई = 8. फरक = <b>5</b>."},
+
+{t:"तुलना", v:"प्रत्येक क्षण अमूल्य आहे.", q:"या वाक्यात एकूण <em>वर्ण</em> किती?",
+ o:["20","22","24","21"], a:1,
+ e:"प्रत्येक(8) + क्षण(5) + अमूल्य(6) + आहे(3) = <b>22</b> वर्ण. (एकूण अक्षरे मात्र फक्त 10)"},
+];
+
+let idx = 0, submitted = false, best = null, student = '';
+const pick = new Array(Q.length).fill(null);
+const page = document.getElementById('page');
+const dock = document.getElementById('dock');
+const bar = document.getElementById('bar');
+const cnt = document.getElementById('cnt');
+
+function meter(){
+  const d = pick.filter(v => v !== null).length;
+  bar.style.width = (d / Q.length * 100) + '%';
+  cnt.textContent = d + '/' + Q.length;
+}
+function render(){
+  submitted ? renderResult() : renderQuestion();
+  meter();
+  window.scrollTo({top:0, behavior:'instant'});
+}
+
+function renderIntro(){
+  page.innerHTML = `
+  <div class="masthead">
+    <div class="eyebrow">आकलन – १ · सूचनापालन</div>
+    <h1>अक्षरे व वर्ण<br>मोजणी</h1>
+    <p class="sub">३० प्रश्नांचा एकाग्र सराव. हा एकच घटक पक्का झाला की जोडाक्षर, अन्त-प्रकार आणि स्थान-क्रम हे तिन्ही प्रकार आपोआप सोपे होतात.</p>
+    <div class="facts">
+      <div><span>प्रश्न</span><b>30</b></div>
+      <div><span>प्रत्येकी</span><b>2 गुण</b></div>
+      <div><span>एकूण</span><b>60</b></div>
+    </div>
+    <div class="rule-card">
+      <h4>सुरू करण्यापूर्वी — दोन सूत्रे</h4>
+      <p><b>अक्षर</b> = उच्चाराचा एक झटका. जोडाक्षर, अनुस्वार, काना-मात्रा-वेलांटी — सर्व मिळून <b>एकच</b> अक्षर.</p>
+      <p><b>वर्ण</b> = त्या अक्षरातील <b>व्यंजने + १ स्वर</b> (अनुस्वार असल्यास <b>+ १</b>).</p>
+      <p>लक्षात ठेवा : ऋ हा <b>स्वर</b> आहे · ज्ञ = <b>द् + न्</b> · क्ष = क् + ष्.</p>
+    </div>
+    <div class="namebox">
+      <label for="nm">विद्यार्थ्याचे नाव</label>
+      <input id="nm" type="text" autocomplete="name" placeholder="इथे तुमचे नाव लिहा"
+             value="${student.replace(/"/g,'&quot;')}" maxlength="60">
+    </div>
+    <p class="warn" id="warn">सराव सुरू करण्यापूर्वी नाव लिहा.</p>
+    ${best !== null ? `<p class="note">तुमचे आजवरचे सर्वोत्तम गुण : <b>${best}</b> / 60</p>` : ''}
+  </div>`;
+  dock.innerHTML = `<button class="primary" style="flex:1" onclick="start()">सराव सुरू करा</button>`;
+
+  const nm = document.getElementById('nm');
+  nm.addEventListener('input', () => document.getElementById('warn').classList.remove('show'));
+  nm.addEventListener('keydown', e => { if(e.key === 'Enter') start(); });
+}
+
+function start(){
+  const nm = document.getElementById('nm');
+  const val = nm ? nm.value.trim() : '';
+  if(!val){
+    document.getElementById('warn').classList.add('show');
+    nm.focus();
+    return;
+  }
+  student = val;
+  saveName();
+  idx = 0;
+  render();
+}
+
+function renderQuestion(){
+  const q = Q[idx];
+  page.innerHTML = `
+    <div class="whoami"><span>नाव : <b>${esc(student)}</b></span><span class="count">प्र. ${idx+1} / ${Q.length}</span></div>
+    <div class="qhead"><span class="qno">${idx+1}.</span><span class="tag">${q.t}</span></div>
+    ${q.w ? `<div class="word">${q.w}</div>` : ''}
+    ${q.v ? `<div class="quote">${q.v}</div>` : ''}
+    <p class="qtext">${q.q}</p>
+    <ul class="opts" role="radiogroup" aria-label="पर्याय">
+      ${q.o.map((t,i) => `<li class="opt" role="radio" tabindex="0" aria-checked="${pick[idx]===i}" data-i="${i}">
+        <span class="bub">${i+1}</span><span class="txt">${t}</span></li>`).join('')}
+    </ul>
+    <details class="rough"><summary>कच्च्या कामासाठी फक्त</summary><textarea spellcheck="false"></textarea></details>
+    <div class="gridwrap"><h3>उत्तरपत्रिका</h3>
+      <div class="grid">${Q.map((_,i)=>`<button class="${i===idx?'now':(pick[i]!==null?'done':'')}" onclick="go(${i})">${i+1}</button>`).join('')}</div>
+    </div>`;
+
+  page.querySelectorAll('.opt').forEach(el => {
+    const choose = () => { pick[idx] = +el.dataset.i; render(); };
+    el.addEventListener('click', choose);
+    el.addEventListener('keydown', e => { if(e.key===' '||e.key==='Enter'){ e.preventDefault(); choose(); } });
+  });
+
+  const last = idx === Q.length - 1;
+  const d = pick.filter(v => v !== null).length;
+  dock.innerHTML = `
+    <button class="ghost" ${idx>0?'':'disabled'} onclick="go(${idx-1})">मागे</button>
+    ${last ? `<button class="primary" style="flex:1" onclick="finish()">उत्तरपत्रिका तपासा</button>`
+           : `<button class="primary" style="flex:1" onclick="go(${idx+1})">पुढे</button>
+              <button class="ghost" onclick="finish()">तपासा</button>`}
+    <span class="spacer"></span><span class="count">${d}/30</span>`;
+}
+function go(i){ idx = i; render(); }
+
+function finish(){
+  const blank = pick.filter(v => v === null).length;
+  if(blank > 0 && !confirm(blank + ' प्रश्न सोडवायचे राहिले आहेत. तरीही तपासायचे?')) return;
+  submitted = true; render(); save();
+}
+
+function renderResult(){
+  const right = Q.reduce((n,q,i) => n + (pick[i] === q.a ? 1 : 0), 0);
+  const wrong = Q.reduce((n,q,i) => n + (pick[i] !== null && pick[i] !== q.a ? 1 : 0), 0);
+  const skip = pick.filter(v => v === null).length;
+  const marks = right * 2;
+
+  const verdict =
+    marks >= 54 ? 'उत्तम. मोजणीची पद्धत पक्की झाली आहे.' :
+    marks >= 44 ? 'चांगले. चुकलेल्या शब्दांची फोड पुन्हा करून पहा.' :
+    marks >= 32 ? 'ऋकार (कृ/वृ/तृ) व अनुस्वार (सं/तं) या दोन जागी लक्ष द्या.' :
+                  'बाराखडी व वर्णमाला पुन्हा उजळून घ्या, मग पुन्हा सोडवा.';
+
+  const topics = {};
+  Q.forEach((q,i) => { const t = topics[q.t] || (topics[q.t] = {n:0, ok:0}); t.n++; if(pick[i]===q.a) t.ok++; });
+
+  page.innerHTML = `
+    <div class="score">
+      <div class="eyebrow">गुणपत्रक</div>
+      <div class="who">${esc(student)}</div>
+      <div class="of" style="margin-bottom:14px">${todayMr()}</div>
+      <div class="big">${marks}</div><div class="of">/ 60 गुण</div>
+      <p class="verdict">${verdict}</p>
+      ${best !== null && marks > best ? `<p class="note">नवा उच्चांक! (मागील सर्वोत्तम ${best})</p>` : ''}
+    </div>
+
+    <table>
+      <tr><th>तपशील</th><th style="text-align:right">संख्या</th></tr>
+      <tr><td>बरोबर</td><td class="n">${right}</td></tr>
+      <tr><td>चूक</td><td class="n">${wrong}</td></tr>
+      <tr><td>न सोडवलेले</td><td class="n">${skip}</td></tr>
+    </table>
+
+    <table>
+      <tr><th>घटक</th><th style="text-align:right">गुण</th></tr>
+      ${Object.entries(topics).map(([t,v]) =>
+        `<tr class="${v.ok/v.n < 0.6 ? 'weak' : ''}"><td>${t} मोजणी</td><td class="n">${v.ok} / ${v.n}</td></tr>`).join('')}
+    </table>
+
+    <div class="gridwrap"><h3>उत्तरपत्रिका</h3>
+      <div class="grid">${Q.map((q,i) => {
+        const c = pick[i] === null ? '' : (pick[i] === q.a ? 'ok' : 'no');
+        return `<button class="${c}" onclick="jump(${i})">${i+1}</button>`; }).join('')}</div>
+    </div>
+
+    <div class="review">
+      <h3>सविस्तर उत्तरे</h3>
+      <p class="note">प्रत्येक शब्दाची फोड व नियम.</p>
+      ${Q.map((q,i) => {
+        const my = pick[i], ok = my === q.a;
+        const pill = my === null ? '<span class="pill skip">सोडलेला</span>'
+                   : (ok ? '<span class="pill ok">बरोबर</span>' : '<span class="pill no">चूक</span>');
+        return `<div class="rv" id="rv${i}">
+          <div class="qhead"><span class="qno">${i+1}.</span><span class="tag">${q.t}</span> ${pill}</div>
+          ${q.w ? `<div class="word">${q.w}</div>` : ''}
+          ${q.v ? `<div class="quote">${q.v}</div>` : ''}
+          <p class="qtext">${q.q}</p>
+          <p class="ansline">बरोबर उत्तर : <b>(${q.a+1}) ${q.o[q.a]}</b>${
+            my !== null && !ok ? ` &nbsp;·&nbsp; तुमचे उत्तर : <span class="miss">(${my+1}) ${q.o[my]}</span>` : ''}</p>
+          <div class="exp"><h4>स्पष्टीकरण</h4>${q.e}</div>
+        </div>`; }).join('')}
+    </div>`;
+
+  dock.innerHTML = `<button class="ghost" onclick="restart()">पुन्हा सोडवा</button>
+    <button class="ghost" onclick="newStudent()">नाव बदला</button>
+    <span class="spacer"></span>
+    <button class="primary" onclick="window.scrollTo({top:0,behavior:'smooth'})">वर जा</button>`;
+}
+
+function jump(i){ const el = document.getElementById('rv'+i); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); }
+function restart(){ pick.fill(null); submitted = false; idx = 0; render(); }
+
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function todayMr(){
+  const m = ['जानेवारी','फेब्रुवारी','मार्च','एप्रिल','मे','जून','जुलै','ऑगस्ट','सप्टेंबर','ऑक्टोबर','नोव्हेंबर','डिसेंबर'];
+  const d = new Date();
+  return d.getDate() + ' ' + m[d.getMonth()] + ' ' + d.getFullYear();
+}
+function newStudent(){
+  student = ''; pick.fill(null); submitted = false; idx = 0;
+  renderIntro(); meter(); window.scrollTo({top:0, behavior:'instant'});
+}
+async function saveName(){
+  try{ await window.storage.set('varn30:name', JSON.stringify(student)); }catch(e){}
+}
+async function load(){
+  try{ const r = await window.storage.get('varn30:best'); if(r && r.value) best = JSON.parse(r.value); }
+  catch(e){}
+  try{ const n = await window.storage.get('varn30:name'); if(n && n.value) student = JSON.parse(n.value); }
+  catch(e){}
+}
+async function save(){
+  const marks = Q.reduce((n,q,i) => n + (pick[i] === q.a ? 2 : 0), 0);
+  if(best === null || marks > best){
+    const old = best; best = marks;
+    try{ await window.storage.set('varn30:best', JSON.stringify(marks)); } catch(e){ best = old; }
+  }
+}
+load().then(renderIntro).catch(renderIntro);
+</script>
+</body>
+</html>
